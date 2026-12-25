@@ -1,0 +1,73 @@
+# Dependencies & Package Managers
+node_modules/
+.pnp
+.pnp.js
+
+# Build Output & Caches
+build/
+dist/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Environment Variables & Secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+firebase-applet-config.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
+*service-account*.json
+*credentials*.json
+.npmrc
+
+# Cloud Run Temporary Storage & Local Databases
+server/data/
+data/
+tmp/
+.tmp/
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# User-Uploaded Media, Private Actor References & Large Assets (Stored in Google Drive)
+server/data/assets/
+src/assets/images/
+uploads/
+media/
+actor-references/
+private-references/
+backups/
+exports/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+*.m4a
+*.zip
+*.tar
+*.gz
+*.tgz
+*.7z
+*.rar
+*.psd
+*.blend
+
+# Logs & OS Artifacts
+*.log
+logs/
+.DS_Store
+Thumbs.db

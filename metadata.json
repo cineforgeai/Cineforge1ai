@@ -1,0 +1,6 @@
+{
+  "name": "CINEFORGE AI - Private Cinematic Production Studio",
+  "description": "Professional AI film studio for independent creators, supporting AI storywriting, character creation, storyboards, cinematic video, voice generation, and editing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

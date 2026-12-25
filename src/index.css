@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --cf-surface-overlay: #121216;
+  --cf-surface-overlay-elevated: #18181f;
+  --cf-border-overlay: rgba(115, 115, 130, 0.35);
+  --cf-z-content: 10;
+  --cf-z-sidebar: 30;
+  --cf-z-header: 40;
+  --cf-z-popover: 1000;
+  --cf-z-modal: 1100;
+  --cf-z-toast: 1200;
+}
+
+@keyframes cf-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cf-overlay-animate {
+  animation: cf-overlay-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 132, 0.35);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 160, 175, 0.55);
+}

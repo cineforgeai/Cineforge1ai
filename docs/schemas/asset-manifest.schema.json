@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cineforge.local/schemas/asset-manifest.schema.json",
+  "title": "CINEFORGE AI Project & Google Drive Asset Manifest",
+  "description": "Non-sensitive schema describing how CINEFORGE AI maps project metadata, scripts, canonical character identity locks, and Google Drive production assets without storing OAuth tokens or private binary media in GitHub.",
+  "type": "object",
+  "required": ["schemaVersion", "exportedAt", "zeroBudgetMode", "maxPermittedChargeUsd", "project", "assetManifest"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "zeroBudgetMode": {
+      "type": "boolean",
+      "const": true
+    },
+    "maxPermittedChargeUsd": {
+      "type": "number",
+      "const": 0
+    },
+    "ephemeralStorageNotice": {
+      "type": "string"
+    },
+    "project": {
+      "type": "object",
+      "required": ["id", "title", "genre"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "genre": { "type": "string" },
+        "primaryLocationId": { "type": "string" },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "continuityLocked": { "type": "boolean" },
+              "canonicalCandidateId": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "assetManifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field", "url", "storageType", "ephemeralRisk"],
+        "properties": {
+          "field": { "type": "string" },
+          "url": { "type": "string" },
+          "storageType": {
+            "type": "string",
+            "enum": ["server_temp_local", "inline_data_url", "bundled_static", "external_url", "google_drive"]
+          },
+          "ephemeralRisk": { "type": "boolean" },
+          "driveFileId": { "type": "string" },
+          "sha256": { "type": "string" }
+        }
+      }
+    }
+  }
+}
